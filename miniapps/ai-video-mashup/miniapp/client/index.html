@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>二创混剪</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <div>
+      <h1>二创混剪</h1>
+      <p class="lead">扫描本地素材文件夹，按编排配置批量生成竖屏成片。</p>
+    </div>
+  </header>
+
+  <main>
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">新建任务</h2>
+    <p id="tool-status" class="error" role="alert" hidden></p>
+    <form id="job-form">
+      <div class="field">
+        <label for="root">素材根目录</label>
+        <input id="root" name="root" type="text" autocomplete="off" placeholder="含若干子文件夹的目录路径" required />
+        <p class="hint">每个子文件夹是一个轨道组，组内按文件名自然序排列。</p>
+      </div>
+      <div class="field">
+        <label for="plan">编排 JSON（plan.json）</label>
+        <textarea id="plan" name="plan" rows="14" spellcheck="false" required></textarea>
+        <p class="hint">首版由人工配置；编排由本机 Node 服务校验后执行。</p>
+        <p class="hint boundary">AI 只看文件名和数量，看不到画面内容。</p>
+      </div>
+      <div class="actions">
+        <button type="submit" id="submit" class="btn btn-primary">生成成片</button>
+        <button type="button" id="sample" class="btn btn-secondary">填入示例编排</button>
+        <button type="button" id="ai-check" class="btn btn-secondary">AI 检查编排</button>
+        <button type="button" id="ai-fix" class="btn btn-secondary" hidden>让 AI 修一下</button>
+      </div>
+    </form>
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <div id="ai-result" class="ai-result" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="jobs-title">
+    <div class="section-head">
+      <h2 id="jobs-title">任务列表</h2>
+      <button type="button" id="refresh" class="btn btn-secondary">刷新</button>
+    </div>
+    <div class="table-wrap">
+      <table id="jobs-table">
+        <thead><tr><th>任务 ID</th><th>状态</th><th>进度</th><th>说明</th><th>操作</th></tr></thead>
+        <tbody id="jobs-body"><tr><td colspan="5" class="empty">暂无任务</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="outputs-title">
+    <h2 id="outputs-title">成片列表</h2>
+    <p id="selected-job" class="hint">选择一个任务查看成片。</p>
+    <div class="table-wrap">
+      <table id="outputs-table">
+        <thead><tr><th>#</th><th>片段来源</th><th>成片</th><th>时长</th><th>结果</th></tr></thead>
+        <tbody id="outputs-body"><tr><td colspan="5" class="empty">暂无成片</td></tr></tbody>
+      </table>
+    </div>
+    <p id="list-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

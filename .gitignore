@@ -1,0 +1,46 @@
+# 依赖与可安装产物
+node_modules/
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 日志
+*.log
+
+# 通用缓存与临时目录
+.cache/
+cache/
+tmp/
+.test-tmp/
+
+# 测试覆盖率产物
+coverage/
+.nyc_output/
+
+# 环境变量与凭据
+.env
+.env.*
+
+# 临时文件
+*.tmp
+*.temp
+
+# 可再生成的大模型权重（本项目当前未使用，预防性忽略）
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+*.gguf
+*.pkl
+*.h5
+*.tflite
+*.model
+*.weights
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "ai-video-mashup",
+  "displayName": "二创混剪",
+  "version": "0.1.0",
+  "description": "扫描本地素材文件夹，按编排配置批量生成竖屏混剪成片。",
+  "author": "User",
+  "icon": "icon.png",
+  "category": "Tools",
+  "exampleQueries": [
+    "打开二创混剪，生成一条成片。"
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": []
+}

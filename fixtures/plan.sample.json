@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "format": "mp4"
+  },
+  "groups": [
+    "intro",
+    "body",
+    "outro"
+  ],
+  "pairing": "index",
+  "transition": {
+    "type": "xfade",
+    "name": "fade",
+    "durationSec": 0.4
+  },
+  "audio": {
+    "bgm": null,
+    "keepOriginal": true
+  },
+  "subtitles": {
+    "enabled": false,
+    "items": []
+  },
+  "maxOutputs": 20
+}

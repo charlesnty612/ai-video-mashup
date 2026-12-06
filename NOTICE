@@ -1,0 +1,21 @@
+# NOTICE — ai-video-mashup
+
+本仓库自研代码采用 MIT License。第三方运行时依赖与义务如下。
+
+## 第三方组件
+
+### ffmpeg / ffprobe（外部硬依赖，未随包捆绑）
+- SPDX: GPL-3.0-or-later（本机实测构建：gyan.dev full build，`--enable-gpl --enable-version3`，`ffmpeg -L` 显示 GPL v3 or later）
+- 出处: https://www.gyan.dev/ffmpeg/builds/ ；上游源码 https://ffmpeg.org/
+- 义务: 若将 GPL 构建的可执行文件随产品分发，必须遵守 GPLv3 的源代码提供、相同许可证与署名义务。本项目**未**将任何 ffmpeg 二进制复制进 payload；运行时通过 `AVM_FFMPEG` / `AVM_FFPROBE` 环境变量、`miniapp/node/vendor/ffmpeg/` 目录，或系统 PATH 解析。
+- 许可替代: 如需随包分发，请改用 LGPL 构建（例如 gyan.dev "essentials" 构建，SPDX LGPL-2.1-or-later），放入 `miniapp/node/vendor/ffmpeg/` 并相应更新本 NOTICE 的 SPDX 与义务说明。
+
+### x264 / AAC 编码器
+- 随上述 ffmpeg 构建提供，未单独分发。x264 SPDX: GPL-2.0-or-later；AAC 编码由 ffmpeg 内置实现提供。
+
+## 未使用
+- 未引入 Remotion（Remotion License）、未引入剪映草稿路线、未引入任何 GPLv3 组件到 payload。
+- 首版未接 LLM、未做 TTS、未做网络素材检索、未做逐帧特效。
+
+## 自研代码
+- 除上述第三方组件外，本仓库代码与文档均为原创，采用 MIT License。
